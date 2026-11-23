@@ -4,6 +4,7 @@ from pathlib import Path
 import cadquery as cq
 
 from .adapter import ultitube_drive_mount_adapter
+from .drawing import render_drawing
 from .preview import render_preview
 
 PART_NAME = "ultitube_drive_mount_adapter"
@@ -12,7 +13,7 @@ STL_ANGULAR_TOLERANCE = 0.1
 
 
 def export(directory: Path) -> tuple[float, float, float]:
-    """Write the adapter as STEP, STL and a PNG preview named `PART_NAME` into `directory` and return the bounding box size in mm."""
+    """Write the adapter as STEP, STL, a PDF drawing and a PNG preview named `PART_NAME` into `directory` and return the bounding box size in mm."""
     shape = ultitube_drive_mount_adapter()
     bb = shape.BoundingBox()
     directory.mkdir(parents=True, exist_ok=True)
@@ -23,13 +24,14 @@ def export(directory: Path) -> tuple[float, float, float]:
         STL_ANGULAR_TOLERANCE,
         relative=False,
     )
+    render_drawing(shape, PART_NAME, directory / f"{PART_NAME}.pdf")
     render_preview(shape, directory / f"{PART_NAME}.png")
     return (bb.xlen, bb.ylen, bb.zlen)
 
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="Generate the ULTITUBE D5 drive mount adapter as STEP and STL with a PNG preview."
+        description="Generate the ULTITUBE D5 drive mount adapter as STEP and STL with a PDF drawing and a PNG preview."
     )
     parser.add_argument("out", type=Path, nargs="?", default=Path("out"))
     return parser.parse_args(argv)

@@ -18,12 +18,12 @@ class Sff8201BottomMountingHoles:
     SECOND_FROM_CONNECTOR_END_A51 = 90.60
 
 
-class Iso273CoarseClearanceHole:
-    M3 = 3.6
-
-
 class JlccncBendingOuterRadius:
     THICKNESS_1_5 = 2.75
+
+
+class JlccncTappingBottomHole:
+    M3 = 2.5
 
 
 SHEET_THICKNESS = MeasuredOnUltitubeBundledBracket.SHEET_THICKNESS
@@ -45,8 +45,8 @@ DRIVE_HOLE_PITCH_X = (
     - Sff8201BottomMountingHoles.FIRST_FROM_CONNECTOR_END_A50
 )
 DRIVE_HOLE_PITCH_Y = Sff8201BottomMountingHoles.SPACING_ACROSS_WIDTH_A29
-DRIVE_HOLE_ALLOWANCE = 0.4
-DRIVE_HOLE_DIAMETER = Iso273CoarseClearanceHole.M3 + DRIVE_HOLE_ALLOWANCE
+DRIVE_THREAD = "M3"
+DRIVE_TAP_HOLE_DIAMETER = JlccncTappingBottomHole.M3
 DRIVE_SEAT_DIAMETER = 10.0
 SEAT_MARGIN = 0.5
 
@@ -168,8 +168,8 @@ def side() -> cq.Workplane:
 def ultitube_drive_mount_adapter() -> cq.Shape:
     """Adapter that carries an ULTITUBE D5 on one 2.5-inch drive position.
 
-    The four tabs carry through holes on the bottom mounting hole pattern of a 2.5-inch drive (SFF-8201).
-    The M3 screws that would thread into a drive pass up through the tabs and are held by M3 nuts.
+    The four tabs carry M3 tapped holes on the bottom mounting hole pattern of a 2.5-inch drive (SFF-8201), modelled as tap drill holes.
+    The M3 screws that would thread into a drive thread into the tabs from below.
     The underside of the tabs is z = 0 and the centre of the ULTITUBE passage is the origin.
     X is the long side of the drive, and the space under the plate is open toward both X ends.
     """
@@ -183,5 +183,5 @@ def ultitube_drive_mount_adapter() -> cq.Shape:
             body = body.cut(z_hole(ULTITUBE_HOLE_DIAMETER, x, y, PLATE_RISE, plate_top))
     for x in (-DRIVE_HOLE_X, DRIVE_HOLE_X):
         for y in (-DRIVE_HOLE_Y, DRIVE_HOLE_Y):
-            body = body.cut(z_hole(DRIVE_HOLE_DIAMETER, x, y, 0, SHEET_THICKNESS))
+            body = body.cut(z_hole(DRIVE_TAP_HOLE_DIAMETER, x, y, 0, SHEET_THICKNESS))
     return body.findSolid()

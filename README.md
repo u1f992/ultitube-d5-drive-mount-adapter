@@ -8,7 +8,9 @@ $ uv run ultitube-d5-drive-mount-adapter out
 
 ![ultitube_drive_mount_adapter.png](ultitube_drive_mount_adapter.png)
 
-The ULTITUBE D5 side is fastened with the rubber-sleeved screws and nuts included with the ULTITUBE D5, and the drive side with M3×0.5 thin hex nuts (1.8 mm high, 5.5 mm across flats) conforming to ISO 4035 or a compatible standard (in Japan: JIS 六角ナット3種). PC cases generally ship with 2.5-inch drive screws that are 3-4 mm long. Because the plate is 1.5 mm thick, 4 mm screws are preferable where available to secure enough thread engagement.
+The ULTITUBE D5 side is fastened with the rubber-sleeved screws and nuts included with the ULTITUBE D5, and the drive side with the 2.5-inch drive screws that ship with the PC case, which thread into the M3 tapped holes of the tabs.
+
+The STEP and STL files carry the tapped holes as 2.5 mm tap drill holes. The PDF drawing specifies the M3 thread, so submit it to the fabricator together with the STEP file.
 
 ## Development
 
